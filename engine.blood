@@ -1,0 +1,162 @@
+namespace bloodmesh
+// 16 words for geometry, color and acceptance; then two RGB planes.
+pub const SIDE:i32 = 384
+pub const PLANE:u64 = 442368
+
+@overflow(wrap)
+fn rand(mut state:i32, n:i32) -> i32 {
+    state = state * 1664525 + 1013904223
+    ((state >> 8) & 16777215) % n
+}
+fn sq(v:i32) -> i32 { v*v }
+fn lo(a:i32,b:i32)->i32 { if a<b { a } else { b } }
+fn hi(a:i32,b:i32)->i32 { if a>b { a } else { b } }
+fn bound(a:i32)->i32 { hi(0,lo(a,SIDE)) }
+fn edge(x:i32,y:i32,u:i32,v:i32,i:i32,j:i32)->i32 {
+    (u-x)*(j-y)-(v-y)*(i-x)
+}
+fn at(i:i32,j:i32)->u64 { (16+3*(j*SIDE+i)).to_u64() }
+fn residual(buf:[i32],k:u64)->i32 {
+    sq(buf[k]-buf[k+PLANE])+sq(buf[k+1]-buf[k+1+PLANE])+sq(buf[k+2]-buf[k+2+PLANE])
+}
+// Reduction in squared error for a channel, omitting the constant sum of target squares.
+fn benefit(sum:i32, count:i32, color:i32)->i64 {
+    color.to_i64()*(2*sum-count*color).to_i64()
+}
+@export("step")
+pub fn step(mut buf:[i32], seed:i32, size:i32, trials:i32) -> i32 {
+    let kind=buf[10]
+    let s=seed
+    let best:i64=0
+    let t:i32=0
+    while t<=trials {
+        let x=rand(mut s,SIDE)
+        let y=rand(mut s,SIDE)
+        // Tournament selection sends small shapes to unresolved edges.
+        if t%4==0 || t%4==2 {
+            let err=residual(buf,at(x,y))
+            for z:i32 in 0..9 {
+                let u=rand(mut s,SIDE)
+                let v=rand(mut s,SIDE)
+                let val=residual(buf,at(u,v))
+                if val>err { x=u; y=v; err=val }
+            }
+        }
+        let d=2+rand(mut s,size)
+        let a=bound(x+rand(mut s,2*d)-d)
+        let b=bound(y+rand(mut s,2*d)-d)
+        let c=bound(x+rand(mut s,2*d)-d)
+        let e=bound(y+rand(mut s,2*d)-d)
+        let f=bound(3*x-a-c)
+        let g=bound(3*y-b-e)
+        if t==trials || (best>0 && t%2==1) {
+            if best==0 { break }
+            a=buf[0]
+            b=buf[1]
+            c=buf[2]
+            e=buf[3]
+            f=buf[4]
+            g=buf[5]
+            if t!=trials {
+                let r=2+d/3
+                let dx=rand(mut s,2*r+1)-r
+                let dy=rand(mut s,2*r+1)-r
+                let vertex=rand(mut s,3)
+                if vertex==0 { a=bound(a+dx); b=bound(b+dy) }
+                else if vertex==1 { c=bound(c+dx); e=bound(e+dy) }
+                else { f=bound(f+dx); g=bound(g+dy) }
+            }
+        }
+        // 0 triangle, 1 circle, 2 rectangle, 3 flat-top hexagon.
+        // The non-triangle ABI uses opposite corners and repeats a corner.
+        if kind!=0 && t!=trials {
+            if t%2==0 || best==0 {
+                let w=1+rand(mut s,d)
+                let h=1+rand(mut s,d)
+                a=bound(x-w)
+                b=bound(y-h)
+                c=bound(x+w)
+                e=bound(y+h)
+            }
+            if c<=a || e<=b { t+=1; continue }
+            if kind==1 {
+                let diameter=lo(c-a,e-b)
+                a+=(c-a-diameter)/2
+                b+=(e-b-diameter)/2
+                c=a+diameter
+                e=b+diameter
+            }
+            f=a
+            g=e
+        }
+        let area=edge(a,b,c,e,f,g)
+        if area>1 || area < -1 {
+            let old:i64=0
+            let red:i32=0
+            let green:i32=0
+            let blue:i32=0
+            let count:i32=0
+            let j=lo(b,lo(e,g))
+            while j<hi(b,hi(e,g)) {
+                let i=lo(a,lo(c,f))
+                // Evaluate edges at pixel centers using doubled coordinates.
+                let l=2*edge(a,b,c,e,i,j)+(c-a)-(e-b)
+                let m=2*edge(c,e,f,g,i,j)+(f-c)-(g-e)
+                while i<hi(a,hi(c,f)) {
+                    let n=2*area-l-m
+                    let inside=(l>=0 && m>=0 && n>=0) || (l<=0 && m<=0 && n<=0)
+                    if kind!=0 {
+                        let dx=2*i+1-a-c
+                        let dy=2*j+1-b-e
+                        if kind==1 { inside=sq(dx)+sq(dy)<=sq(c-a) }
+                        else if kind==2 { inside=true }
+                        else { inside=2*hi(dx,-dx)*(e-b)+hi(dy,-dy)*(c-a)<=2*(c-a)*(e-b) }
+                    }
+                    if inside {
+                        let k=at(i,j)
+                        let p=k+PLANE
+                        if t==trials {
+                            buf[p]=buf[6]
+                            buf[p+1]=buf[7]
+                            buf[p+2]=buf[8]
+                        } else {
+                            red+=buf[k]
+                            green+=buf[k+1]
+                            blue+=buf[k+2]
+                            count+=1
+                            old+=(buf[p]*(buf[p]-2*buf[k])+buf[p+1]*(buf[p+1]-2*buf[k+1])+buf[p+2]*(buf[p+2]-2*buf[k+2])).to_i64()
+                        }
+                    }
+                    i+=1
+                    l-=2*(e-b)
+                    m-=2*(g-e)
+                }
+                j+=1
+            }
+            if count>0 {
+                let r=(red+count/2)/count
+                let h=(green+count/2)/count
+                let u=(blue+count/2)/count
+                let gain=old+benefit(red,count,r)+benefit(green,count,h)+benefit(blue,count,u)
+                if gain>best {
+                    best=gain
+                    buf[0]=a
+                    buf[1]=b
+                    buf[2]=c
+                    buf[3]=e
+                    buf[4]=f
+                    buf[5]=g
+                    buf[6]=r
+                    buf[7]=h
+                    buf[8]=u
+                }
+            }
+        }
+        t+=1
+    }
+    buf[9]=if best>0 { 1 } else { 0 }
+    s
+}
+test "orientation" { assert edge(0,0,5,0,0,5)==25 }
+test "clipping" { assert bound(-5)==0 && bound(400)==384 }
+test "mean minimizes error" { assert benefit(100,2,50)>benefit(100,2,51) }

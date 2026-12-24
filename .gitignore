@@ -1,0 +1,9 @@
+/.blood/
+/.wrangler/
+/dist/
+__pycache__/
+*.mp4
+preview.png
+.env*
+.dev.vars*
+.DS_Store

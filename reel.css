@@ -1,0 +1,151 @@
+body.reel {
+  width: 864px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0b090c;
+}
+.reel main {
+  padding: 0 24px;
+}
+.reel aside,
+.reel nav,
+.reel footer,
+.reel .float,
+.reel .zoom,
+.reel #reset,
+.reel #speed,
+.reel .version {
+  display: none;
+}
+.reel header {
+  height: 92px;
+  border: none;
+  padding: 0 6px;
+}
+.reel .brand {
+  font-size: 44px;
+  letter-spacing: -3px;
+}
+.reel .brand svg {
+  width: 44px;
+  height: 59px;
+}
+.reel article {
+  display: block;
+  margin: 0;
+}
+.reel #well {
+  height: 816px;
+  width: 816px;
+  position: static;
+  border-radius: 18px;
+  overflow: visible;
+  border: 0;
+  box-shadow:
+    0 0 0 1px #ffffff22,
+    inset 0 0 60px #0005;
+  background:
+    radial-gradient(#ffffff18 0.9px, transparent 1.2px),
+    radial-gradient(ellipse, #38151b, #0f0e12 80%);
+  background-size:
+    18px 18px,
+    cover;
+}
+.reel .tools {
+  top: 923px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  gap: 8px;
+  width: 816px;
+  justify-content: space-between;
+}
+.reel .tools button {
+  font-size: 21px;
+  gap: 8px;
+  padding: 9px 14px;
+}
+.reel .tools svg {
+  width: 24px;
+  height: 24px;
+}
+.reel .transport {
+  margin-top: 78px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0 8px;
+  height: 69px;
+  gap: 24px;
+}
+.reel .transport .tube {
+  height: 27px;
+}
+.reel .transport .tube u {
+  height: 39px;
+  width: 23px;
+  border-radius: 14px;
+}
+.reel #position {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  width: 144px;
+}
+.reel #count {
+  font: bold 32px Arial;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.reel #total {
+  font: 17px Consolas;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c0b7ba;
+}
+.reel #play {
+  width: 52px;
+  height: 52px;
+}
+.reel #play svg {
+  width: 23px;
+  height: 23px;
+}
+#credit {
+  font: 20px Consolas;
+  color: #bab3b5;
+}
+#credit b {
+  color: #ff5c57;
+  font-weight: 400;
+}
+#outro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: radial-gradient(ellipse, #25090e 0%, #09080a 60%);
+  opacity: 0;
+  pointer-events: none;
+}
+#outro .brand {
+  font-size: 100px;
+  letter-spacing: -0.075em;
+}
+#outro svg {
+  width: 105px;
+  height: 125px;
+  margin-right: 15px;
+}
+#outro .by {
+  margin-top: 32px;
+  color: #f4dadb;
+  font: 25px Consolas;
+  letter-spacing: 0.02em;
+}
+#outro .by span {
+  color: #ff595d;
+}

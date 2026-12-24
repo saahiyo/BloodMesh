@@ -1,0 +1,5 @@
+Package {
+    name: "bloodmesh"
+    version: "0.3.0"
+    ffi: Ffi { symbols: ["step"] }
+}
