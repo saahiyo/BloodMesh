@@ -3,20 +3,20 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  />  <title>BloodMesh — Geometric image studio</title>
+  />  <title>BloodMesh â€” Geometric image studio</title>
   <meta name="description" content="Rebuild a photo with up to 15,000 shapes, pull the layers apart and replay every step. Powered by Blood and WebAssembly in your browser.">
   <link rel="canonical" href="https://bloodmesh.pages.dev/">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bloodmesh.pages.dev/">
-  <meta property="og:title" content="BloodMesh — Watch a photo take shape">
+  <meta property="og:title" content="BloodMesh â€” Watch a photo take shape">
   <meta property="og:description" content="Rebuild images from simple shapes and explore their layers in 3D. Built with Blood and WebAssembly.">
   <meta property="og:image" content="https://bloodmesh.pages.dev/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@shakirbuilds">
-  <meta name="twitter:title" content="BloodMesh — Watch a photo take shape">
+  <meta name="twitter:title" content="BloodMesh â€” Watch a photo take shape">
   <meta name="twitter:description" content="Rebuild photos, rewind the search and pull the layers apart. Runs locally in your browser.">
   <meta name="twitter:image" content="https://bloodmesh.pages.dev/card.png">
   <meta name="twitter:image:alt" content="A tiger portrait separated into four floating layers of triangles.">
@@ -816,8 +816,8 @@
       <aside>
         <div>
           <div class="row">
-            <h2 id="subject">Tiger</h2>
-            <small id="subjectIndex">01 / 06</small>
+            <h2 id="subject">Polar bear</h2>
+            <small id="subjectIndex">01 / 05</small>
           </div>
           <div id="samples" class="samples"></div>
         </div>
@@ -861,7 +861,7 @@
           <div
             title="100% minus normalized mean absolute RGB error at playback position"
           >
-            <small>Grid match</small><b id="match">—</b>
+            <small>Grid match</small><b id="match">â€”</b>
           </div>
         </div>
         <div class="actions">
@@ -888,15 +888,15 @@
         ><span class="mono" id="total"> / 5,000</span>
       </div>
       <select id="speed" aria-label="Playback speed">
-        <option value=".4">0.4×</option>
-        <option value="1" selected>1×</option>
-        <option value="2">2×</option>
-        <option value="4">4×</option>
+        <option value=".4">0.4Ã—</option>
+        <option value="1" selected>1Ã—</option>
+        <option value="2">2Ã—</option>
+        <option value="4">4Ã—</option>
       </select>
     </div>
     <footer>
-      <a style="color:inherit" href="https://github.com/saahiyo/BloodMesh" target="_blank" rel="noopener">Built in Blood · GitHub ↗</a
-      ><span id="hint">Scroll to zoom · Drag to pan</span
+      <a style="color:inherit" href="https://github.com/saahiyo/BloodMesh" target="_blank" rel="noopener">Built in Blood Â· GitHub â†—</a
+      ><span id="hint">Scroll to zoom Â· Drag to pan</span
       ><a style="color:inherit" href="https://x.com/shakirbuilds" target="_blank" rel="noopener">@shakirbuilds</a>
     </footer>
   </main>
@@ -1100,6 +1100,7 @@
       $("toast").hidden = false;
       timer = setTimeout(() => ($("toast").hidden = true), ms);
     }
+    const cropY = [0.5, 0.5, 0.29, 0.24, 0.44];
     const WASM = "WASM_DATA",
       photos = [
         "PHOTO_DATA",
@@ -1107,15 +1108,13 @@
         "PHOTO3_DATA",
         "PHOTO5_DATA",
         "PHOTO6_DATA",
-        "PHOTO9_DATA",
       ].map((x) => "data:image/jpeg;base64," + x);
     const subjects = [
-      "Tiger",
-      "Neon crossing",
-      "Portrait",
-      "Macaw feathers",
-      "Tabby",
-      "Pagoda at dusk",
+      "Polar bear",
+      "Spider-Man",
+      "White tiger",
+      "Shark",
+      "Black panther",
     ];
     const kinds = ["Triangle", "Circle", "Rectangle", "Hexagon"],
       views = ["Artwork", "Layers", "Wire", "Heat", "Compare"];
@@ -1328,12 +1327,10 @@
         s = Math.min(im.width, im.height);
       c.fillStyle = "#0c0c0c";
       c.fillRect(0, 0, 1152, 1152);
-      if (i === 0) c.drawImage(im, 92, 42, 520, 520, 0, 0, 1152, 1152);
-      else
-        c.drawImage(
+      c.drawImage(
           im,
           (im.width - s) / 2,
-          (im.height - s) / 2,
+          (im.height - s) * (cropY[i] ?? 0.5),
           s,
           s,
           0,
@@ -1346,7 +1343,7 @@
       t.drawImage(source, 0, 0, 384, 384);
       photoData = t.getImageData(0, 0, 384, 384).data;
       $("subject").textContent = subjects[i] || "Your photo";
-      $("subjectIndex").textContent = i < 0 ? "Local" : "0" + (i + 1) + " / 06";
+      $("subjectIndex").textContent = i < 0 ? "Local" : "0" + (i + 1) + " / 05";
       active("samples", i);
       fit();
       start();
@@ -1490,8 +1487,8 @@
         panY = 0;
       }
       $("hint").textContent = [
-        "Scroll to zoom · Drag to pan",
-        "Drag to orbit · Scroll to zoom",
+        "Scroll to zoom Â· Drag to pan",
+        "Drag to orbit Â· Scroll to zoom",
         "Zoom in to inspect the edges",
         "Brighter pixels have more error",
         "Drag the dividing line",
@@ -1507,7 +1504,7 @@
           ? Math.round(zoom * 100) + "%"
           : Math.round(values[view]) + "%";
       $("scale").textContent =
-        zoom < 10 ? Math.round(zoom * 100) + "%" : Math.round(zoom) + "×";
+        zoom < 10 ? Math.round(zoom * 100) + "%" : Math.round(zoom) + "Ã—";
     }
     function fit() {
       solo = -1;
@@ -1614,6 +1611,7 @@
     photos.forEach((p, i) => {
       let b = document.createElement("button");
       b.style.backgroundImage = "url(" + p + ")";
+      b.style.backgroundPosition = "center " + cropY[i] * 100 + "%";
       b.title = subjects[i];
       b.setAttribute("aria-label", subjects[i]);
       b.onclick = () => choose(i);
@@ -1867,7 +1865,7 @@
       let stream;
       try {
         while (!finished && worker === job) {
-          clip.textContent = "Preparing…";
+          clip.textContent = "Preparingâ€¦";
           await new Promise((r) => setTimeout(r, 140));
         }
         if (job !== worker) throw Error("Image changed. Please export again.");

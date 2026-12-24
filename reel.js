@@ -6,7 +6,7 @@ async () => {
     .querySelector("header")
     .insertAdjacentHTML(
       "beforeend",
-      '<div id="credit">Built in <b>Blood</b> · @shakirbuilds</div>',
+      '<div id="credit">Built in <b>Blood</b> Â· @shakirbuilds</div>',
     );
   body.insertAdjacentHTML(
     "beforeend",
@@ -16,8 +16,8 @@ async () => {
   );
   resize();
   for (const [i, k, b] of [
-    [0, 0, 5000],
-    [1, 0, 5000],
+    [2, 0, 5000],
+    [3, 0, 5000],
     [2, 1, 2000],
     [3, 2, 2000],
     [4, 3, 2000],
