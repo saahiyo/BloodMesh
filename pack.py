@@ -7,6 +7,8 @@ root = Path(__file__).resolve().parent
 dist = root / "dist"
 dist.mkdir(exist_ok=True)
 html = (root / "studio.html").read_text(encoding="utf8")
+html = html.replace("<!-- GENERATOR -->", (root / "generate.html").read_text(encoding="utf8"))
+html = html.replace("/* GENERATOR_JS */", (root / "generate.js").read_text(encoding="utf8"))
 media = {"WASM_DATA": "engine.wasm", "PHOTO_DATA": "sample.jpg"}
 media.update({f"PHOTO{i}_DATA": f"photo{i}.jpg" for i in [1, 3, 5, 6]})
 for token, name in media.items():

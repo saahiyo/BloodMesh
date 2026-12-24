@@ -774,8 +774,9 @@
           <path fill="#fff7" d="M8 29Q8 20 20 11L13 25Z" />
           <path fill="#36000a" d="M10 36L26 16 21 34Z" />
           <path fill="#ff6864" d="M11 37L30 30 23 39Z" /></svg
-        >Blood<em>Mesh</em><span class="version">V3</span>
+        >Blood<em>Mesh</em><span class="version">V4</span>
       </div>
+      <div id="switcher" class="glass"><button id="transform" aria-pressed="true">Transform</button><button id="generate" aria-pressed="false">Generate</button></div>
       <nav>
         <span id="state" class="key top">Building</span
         ><button id="open" class="glass" title="Open image" data-i="open">
@@ -793,7 +794,8 @@
           ><button id="movie" data-i="film">Timelapse video</button>
         </div>
       </nav>
-    </header>
+      <div id="saveArt"><button class="glass" id="saveVector">SVG</button><button class="hot" id="saveRaster">Export PNG</button></div></header>
+    <!-- GENERATOR -->
     <article>
       <div id="well">
         <canvas id="screen"></canvas>
@@ -1807,6 +1809,7 @@
       resize();
     };
     document.addEventListener("keydown", (e) => {
+      if (document.body.classList.contains("generating")) return;
       if (e.key === "Escape") {
         wide(false);
         $("popup").hidden = true;
@@ -1942,7 +1945,8 @@
     $("movie").onclick = $("clip").onclick = record;
     setView(0);
     resize();
-    choose(0);
+    if(location.hash !== "#generate") choose(0);
     requestAnimationFrame(frame);
+    /* GENERATOR_JS */
   </script>
 </html>

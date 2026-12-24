@@ -25,3 +25,20 @@ for (let mode = 0; mode < 4; mode++) {
   assert(prev < 1e9);
   console.log("300 iterations passed for mode", mode);
 }
+
+// Blood-generated paths are deterministic and stay within their allocated slice.
+const start = ptr, capacity = 514 * 400;
+function contours(mode, seed, rows, intensity, phase) {
+  const length = w.generate(start,capacity,mode,seed,rows,intensity,phase);
+  assert.equal(length,rows*(mode===3?3:514));
+  return b.slice(0,length);
+}
+for(let mode=0; mode<4; mode++){
+  for(const rows of [36,336]){
+    const result=contours(mode,65535,rows,100,4095);
+    assert.deepEqual(result,contours(mode,65535,rows,100,4095));
+    assert.notDeepEqual(result,contours(mode,0,rows,100,4095));
+    assert.ok(result.every(x=>x>=-2048 && x<8192));
+  }
+}
+console.log("Generate checks passed");

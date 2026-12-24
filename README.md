@@ -22,6 +22,14 @@
 
 <p align="center"><em>One tiger. 5,000 triangles. Four layers you can pull apart.</em></p>
 
+## Generate
+
+Switch to **Generate** or open the packaged studio with `#generate`. Horizon, Orbit and Bloom use deterministic fixed-point geometry from `generate.blood`. No input photo, model or network service is required. JavaScript paints the paths, colors and glow. Animate varies the phase. Pause to save a 4096 × 4096 PNG or an editable SVG.
+
+To recreate a still, select the style and palette and enter the same seed, density, intensity and phase. Export filenames store the zero-based style and palette numbers followed by those four values (phase in 4096 units per turn).
+
+Run `python showcase.py` after packaging to render the silent Generate reel with Chrome, Playwright and FFmpeg. Use `python showcase.py --stills` for the five PNG and SVG pairs. Files go in the parent directory.
+
 ## Try this first
 
 1. [Open the polar bear](https://bloodmesh.pages.dev/). Drag the red timeline back to the first 50 shapes. See how early you can recognize the face.

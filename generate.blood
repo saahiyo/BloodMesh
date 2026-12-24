@@ -1,0 +1,72 @@
+namespace bloodmesh
+// One full turn is 4096. Fixed-point Bhaskara sine, amplitude 1024.
+fn wave(angle:i32)->i32 {
+    let a=angle&4095
+    let x=a&2047
+    let p=x*(2048-x)
+    let v=p*1024/(1310720-p/4)
+    if a>=2048 { -v } else { v }
+}
+fn cosTurn(a:i32)->i32 { wave(a+1024) }
+
+// Packed XY pairs, 257 samples per contour on a 4096-square artboard.
+// The caller allocates 514 integers per contour.
+@export("generate")
+pub fn generate(mut buf:[i32],style:i32,seed:i32,lines:i32,twist:i32,phase:i32)->i32 {
+    if lines<2 || lines>400 || twist<1 || twist>100 || style<0 || style>3 { return 0 }
+    if style==3 {
+        // Sky layer: the first disc is the sun, followed by a star field.
+        let state=seed
+        buf[0]=1600+rand(mut state,900)
+        buf[1]=1050+wave(phase)*150/1024
+        buf[2]=540+rand(mut state,220)
+        for i:i32 in 1..lines {
+            let z=(i*3).to_u64()
+            buf[z]=rand(mut state,4096)
+            buf[z+1]=rand(mut state,4096)
+            buf[z+2]=1+rand(mut state,6)
+        }
+        return lines*3
+    }
+    let s=seed&65535
+    let offset=(s*79)&4095
+    let lobes=3+s%6
+    let k:u64=0
+    for row:i32 in 0..lines {
+        let f=row*4096/(lines-1)
+        for j:i32 in 0..257 {
+            let a=j*16
+            let x=0
+            let y=0
+            if style==0 {
+                // Perspective strata with a different silhouette for each ridge.
+                let band=row*6/lines
+                let d=(row*6%lines)*1024/lines
+                let u=a+offset+band*1701+phase/4+d/8
+                let h=wave(u)+wave(2*u+s)/2+wave(5*u+d/3)/5+wave(11*u+s)/12+wave(21*u)/25
+                x=a
+                y=1600+band*440+d*3/4+h*(160+twist*4)/1024
+            } else if style==1 {
+                // A circular thread travels around a knotted central spine.
+                let b=lobes*a+phase+offset
+                let r=1180+wave(b)*(120+twist*3)/1024
+                let t=f+a*(2+s%4)+phase
+                let q=r+cosTurn(t)*520/1024
+                x=2048+cosTurn(a)*q/1024
+                y=2048+wave(a)*q*3/4096+wave(t+b)*370/1024
+            } else {
+                // Nested petals rotate independently as the radius increases.
+                let t=a+phase/3+offset+f*twist/240
+                let b=a*lobes+f*2+phase
+                let r=110+f*325/1024+wave(b)*(100+f/8)/1024
+                x=2048+cosTurn(t)*r/1024
+                y=2048+wave(t)*r/1024
+            }
+            buf[k]=x
+            buf[k+1]=y
+            k+=2
+        }
+    }
+    k.to_i32()
+}
+test "quarter turn" { assert wave(1024)==1024 && wave(-1024)== -1024 }

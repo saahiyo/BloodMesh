@@ -1,0 +1,38 @@
+<style>
+#switcher{display:flex;padding:4px;border-radius:14px}
+#switcher button,#forms button{border:1px solid transparent;padding:8px 14px;background:none;color:#b9b6bd;border-radius:10px;font-size:13px}
+#switcher [aria-pressed=true],#forms [aria-pressed=true]{background:linear-gradient(#53232b,#2a1218);border-color:#9d3940;color:#ff8c87;box-shadow:inset 0 1px #ffffff24}
+#generator,#saveArt,.generating article,.generating .transport,.generating nav,.generating #hint{display:none!important}
+.generating #saveArt{display:flex!important;gap:8px}
+.generating #generator{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,368px);gap:18px;margin:14px 0;grid-row:2/4;min-height:0}
+#artboard{display:grid;place-items:center;min-height:0;min-width:0;position:relative;border:1px solid #ffffff19;border-radius:20px;background:radial-gradient(#ffffff0d 1px,transparent 1px) 0 0/16px 16px,#0e0e11;overflow:hidden;container-type:size}
+#edition{width:min(100cqw,100cqh);height:min(100cqw,100cqh);box-shadow:0 0 45px #0009}
+#settings{padding:clamp(14px,2.5vh,26px);display:flex;flex-direction:column;justify-content:space-between;gap:9px;min-width:0}
+#forms{display:flex;gap:4px}
+#forms button{flex:1;padding:9px 2px;border-color:#ffffff21}
+#swatches{display:flex;gap:9px;margin-top:10px}
+#swatches button{flex:1;height:32px;border-radius:8px;border:0}
+#swatches [aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+#settings input[type=number]{width:100px;color:#fff;background:#0e0d10;border:1px solid #ffffff25;border-radius:8px;padding:8px;font:14px monospace}
+#settings .control{margin-bottom:8px}
+#settings h2{font-size:24px;letter-spacing:-.7px}
+#settings .tube{display:block;width:100%}
+#settings button:hover,#switcher button:hover{filter:brightness(1.3);color:white}
+#settings .hot{flex:1}#artActions{display:flex;gap:8px}#artActions button{padding:9px 12px}
+@media(max-width:1000px){#state,.version{display:none!important}#switcher button{padding:7px}}
+@media(max-height:620px) and (min-width:761px){#settings{gap:4px;padding:10px 16px}#settings h2{display:none}#settings .control{margin-bottom:0}#swatches button{height:22px}}
+@media(max-width:760px){header{flex-wrap:wrap;height:auto!important;gap:8px;padding:10px 0}#switcher{order:3;width:100%}#switcher button{flex:1}.generating #generator{grid-template-columns:1fr}#artboard{aspect-ratio:1}#settings{gap:18px}#saveArt button{padding:8px}}
+</style>
+<section id="generator">
+ <div id="artboard"><canvas width="1600" height="1600" id="edition" aria-label="Generated artwork"></canvas></div>
+ <aside id="settings" class="glass">
+  <div><small>Procedural studio</small><h2 id="artTitle"></h2></div>
+  <div id="forms"><button>Horizon</button><button>Orbit</button><button>Bloom</button></div>
+  <div><div class="control"><span>Palette</span><output id="paletteName"></output></div><div id="swatches"></div></div>
+  <label><span class="control">Density <output id="lineValue"></output></span><span class="tube"><input id="lineCount" type="range" min="36" max="336" step="6" value="180"></span></label>
+  <label><span class="control">Intensity <output id="forceValue"></output></span><span class="tube"><input id="force" type="range" min="1" max="100" value="58"></span></label>
+  <label><span class="control">Phase <output id="phaseValue"></output></span><span class="tube"><input id="phase" type="range" min="0" max="4095" value="0"></span></label>
+  <label class="control">Seed <input id="artSeed" type="number" min="0" max="65535" value="141"></label>
+  <div id="artActions"><button class="glass" id="motion" aria-pressed="false">Animate</button><button class="hot" id="shuffle">Shuffle seed</button></div>
+ </aside>
+</section>
