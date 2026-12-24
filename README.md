@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://bloodmesh.pages.dev/"><strong>Open the live studio â†—</strong></a> Â·
-  <a href="#how-the-search-works">How it works</a> Â·
-  <a href="#run-it-locally">Run locally</a> Â·
+  <a href="https://bloodmesh.pages.dev/"><strong>Open the live studio ↗</strong></a> ·
+  <a href="#how-the-search-works">How it works</a> ·
+  <a href="#run-it-locally">Run locally</a> ·
   <a href="https://x.com/shakirbuilds">@shakirbuilds</a>
 </p>
 
@@ -34,11 +34,11 @@ Drop in a photo of your own, or try the five samples. The browser processes imag
 
 | View | What to try |
 | --- | --- |
-| **1 Â· Artwork** | Switch between triangles, circles, rectangles and hexagons. Scroll or pinch to zoom. Double-click to reset. |
-| **2 Â· Layers** | Drag to orbit. Change the gap between planes. Click a layer to isolate it. |
-| **3 Â· Wire** | Trace the geometry that forms a feature and adjust outline opacity. |
-| **4 Â· Heat** | Scrub backward to see where errors disappeared. |
-| **5 Â· Compare** | Slide between the original and the reconstruction. |
+| **1 · Artwork** | Switch between triangles, circles, rectangles and hexagons. Scroll or pinch to zoom. Double-click to reset. |
+| **2 · Layers** | Drag to orbit. Change the gap between planes. Click a layer to isolate it. |
+| **3 · Wire** | Trace the geometry that forms a feature and adjust outline opacity. |
+| **4 · Heat** | Scrub backward to see where errors disappeared. |
+| **5 · Compare** | Slide between the original and the reconstruction. |
 
 Press **F** for fullscreen. Export the current composition as PNG or SVG, or record a timelapse of the full reconstruction. The recording format depends on the browser. Keep the tab visible until the download starts.
 
@@ -46,7 +46,7 @@ Press **F** for fullscreen. Export the current composition as PNG or SVG, or rec
 
 [The Blood engine](engine.blood) starts with a dark image. Each round, it tries 64 candidates, favors pixels with high residual error, and mutates promising shapes. It computes the best solid fill for each candidate by averaging the source colors under it. Only the candidate with the largest positive reduction in squared RGB error gets painted.
 
-The search runs on a 384 Ã— 384 grid in a Web Worker. The [browser interface](studio.html) draws the accepted vector paths, so you can rewind and replay a run without repeating the search. The four planes group shapes by arrival order, with boundaries at 1%, 6% and 28% of the shape budget.
+The search runs on a 384 × 384 grid in a Web Worker. The [browser interface](studio.html) draws the accepted vector paths, so you can rewind and replay a run without repeating the search. The four planes group shapes by arrival order, with boundaries at 1%, 6% and 28% of the shape budget.
 
 **Grid match** measures the mean absolute RGB difference between the downsampled artwork and the target, normalized to a percentage. It can dip slightly because the search minimizes squared error and the browser antialiases the artwork.
 
@@ -85,4 +85,4 @@ Publish the contents of `dist` to a static host. For Cloudflare Pages, run `pyth
 
 ---
 
-Built by [Shakir Ansari](https://github.com/saahiyo) Â· [Gallery sources](docs/photos.md)
+Built by [Shakir Ansari](https://github.com/saahiyo) · [Gallery sources](docs/photos.md)

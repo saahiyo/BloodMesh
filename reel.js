@@ -6,7 +6,7 @@ async () => {
     .querySelector("header")
     .insertAdjacentHTML(
       "beforeend",
-      '<div id="credit">Built in <b>Blood</b> Â· @shakirbuilds</div>',
+      '<div id="credit">Built in <b>Blood</b> · @shakirbuilds</div>',
     );
   body.insertAdjacentHTML(
     "beforeend",
