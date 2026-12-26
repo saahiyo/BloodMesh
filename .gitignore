@@ -1,6 +1,7 @@
 /.blood/
 /.wrangler/
 /dist/
+/engine.wasm
 __pycache__/
 *.mp4
 preview.png

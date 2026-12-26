@@ -1,9 +1,34 @@
 """Build the offline-capable studio and its Cloudflare Pages assets."""
 import base64
+import hashlib
 import shutil
+import urllib.request
 from pathlib import Path
 
+WASM_VERSION = "v0.4.0"
+WASM_URL = (
+    f"https://github.com/saahiyo/BloodMesh/releases/download/{WASM_VERSION}/engine.wasm"
+)
+WASM_SHA256 = "48c23b3a6b7afd4913a8f843f6897c9accb2f479c466daaa79dfefe77c083a00"
+
+
+def ensure_wasm(root: Path) -> None:
+    wasm = root / "engine.wasm"
+    if wasm.exists():
+        return
+    print(f"Downloading engine.wasm ({WASM_VERSION})...")
+    with urllib.request.urlopen(WASM_URL) as resp:
+        data = resp.read()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != WASM_SHA256:
+        raise ValueError(
+            f"SHA-256 mismatch for engine.wasm: expected {WASM_SHA256}, got {digest}"
+        )
+    wasm.write_bytes(data)
+
+
 root = Path(__file__).resolve().parent
+ensure_wasm(root)
 dist = root / "dist"
 dist.mkdir(exist_ok=True)
 html = (root / "studio.html").read_text(encoding="utf8")

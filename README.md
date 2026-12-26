@@ -60,7 +60,7 @@ The search runs on a 384 × 384 grid in a Web Worker. The [browser interface](st
 
 ## Run it locally
 
-The compiled WebAssembly module is included. Python 3 is all you need to pack the studio.
+Python 3 is all you need to pack the studio. `pack.py` uses a local `engine.wasm` if present, or downloads the verified prebuilt binary from the [`v0.4.0` release](https://github.com/saahiyo/BloodMesh/releases/tag/v0.4.0) (SHA-256: `48c23b3a6b7afd4913a8f843f6897c9accb2f479c466daaa79dfefe77c083a00`).
 
 ```sh
 git clone https://github.com/saahiyo/BloodMesh.git
@@ -73,7 +73,7 @@ Visit [localhost:8000](http://localhost:8000). You can also open `dist/index.htm
 
 ### Rebuild the engine
 
-Tested with [Blood](https://blood-lang.org/) 0.0.21, Clang 23 and wasm-ld. Run the Node check to independently verify 300 search iterations for each shape type.
+Tested with [Blood](https://blood-lang.org/) 0.0.21 (pinned in `package.blood`), Clang 23 and wasm-ld. Run the Node check to independently verify 300 search iterations for each shape type.
 
 ```sh
 blood check
@@ -82,6 +82,8 @@ blood build bloodmesh.step --cdylib --target wasm32-unknown-unknown -o engine.wa
 node verify.cjs
 python pack.py
 ```
+
+The `ffi.symbols` entry in `package.blood` declares only the two WebAssembly exports called by the browser UI: `step` (one shape-search round in `engine.blood`) and `generate` (deterministic fixed-point contour generation in `generate.blood`). Neither performs system calls, filesystem access, or network I/O.
 
 ### Reproduce the demo
 
