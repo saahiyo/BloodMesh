@@ -1,3 +1,5 @@
+[![BloodPkg](https://bloodpkg.org/badge/saahiyo/bloodmesh.svg)](https://bloodpkg.org/pkg/saahiyo/bloodmesh/)
+
 <p align="center">
   <img src="docs/icon.svg" width="58" alt="">
 </p>
